@@ -29,7 +29,7 @@ INTERVAL_LABEL = "Daily"
 PROVIDER_LABELS = {
     "csv": "CSV",
     "yahoo": "Yahoo Finance",
-    "bloomberg": "Bloomberg" if BLOOMBERG_ACCESS_MODE == "LIVE" else "Bloomberg stage",
+    "bloomberg": "Bloomberg - LIVE" if BLOOMBERG_ACCESS_MODE == "LIVE" else "Bloomberg stage - APPROVED_SAMPLE",
 }
 
 ACCESS_MODES = {
@@ -91,6 +91,12 @@ def get_provider_rows(provider, instrument_ticker, benchmark_ticker):
         filter_prices(prices, benchmark_ticker),
     )
 
+def to_points(aligned_rows, values):
+    return [
+        {"date": row["date"], "ticker": row["ticker"], "value": value}
+        for row, value in zip(aligned_rows, values)
+    ]
+
 
 def build_market_snapshot(provider=PROVIDER):
     """Shared application result for terminal (TD10) and Dash (TD11)."""
@@ -131,8 +137,8 @@ def build_market_snapshot(provider=PROVIDER):
         "relative_performance": calculate_relative_performance(
             instrument_return, benchmark_return
         ),
-        "instrument_base_100": calculate_base_100(aligned_instrument),
-        "benchmark_base_100": calculate_base_100(aligned_benchmark),
+        "instrument_base_100": to_points(aligned_instrument, calculate_base_100(aligned_instrument)),
+        "benchmark_base_100": to_points(aligned_benchmark, calculate_base_100(aligned_benchmark)),
     }
 
 
@@ -161,8 +167,8 @@ def display_comparison(snapshot):
     print(f"Relative performance    : {snapshot['relative_performance']:+.2f} percentage points")
     print()
     print("Base 100")
-    print(f"{instrument_ticker:<6} : {instrument_base_100[0]:.2f} -> {instrument_base_100[-1]:.2f}")
-    print(f"{benchmark_ticker:<6} : {benchmark_base_100[0]:.2f} -> {benchmark_base_100[-1]:.2f}")
+    print(f"{instrument_ticker:<6} : {instrument_base_100[0]['value']:.2f} -> {instrument_base_100[-1]['value']:.2f}")
+    print(f"{benchmark_ticker:<6} : {benchmark_base_100[0]['value']:.2f} -> {benchmark_base_100[-1]['value']:.2f}")
 
 
 def main():
