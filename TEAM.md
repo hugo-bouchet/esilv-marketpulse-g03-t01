@@ -1,7 +1,5 @@
 # MarketPulse Team
 
-Copy this file to `TEAM.md` in your team repository and complete it before starting collaborative work.
-
 ## Course
 
 - Module: MESIFI472326 - Python, Git, Linux
@@ -15,8 +13,6 @@ Copy this file to `TEAM.md` in your team repository and complete it before start
 | Hugo Bouchet | @hugo-bouchet |
 | Romain Lardillat | @Fanto66 |
 | Jules Matignon | @jeezip92 |
-
-Add a fourth row only if your team has four members.
 
 ## Repository
 
