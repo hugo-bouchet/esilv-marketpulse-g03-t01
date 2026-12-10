@@ -68,8 +68,6 @@ For exact filenames and validation criteria, always return to:
 docs/04_CHECKPOINTS_AND_EVIDENCE.md
 ```
 
-## How to run MarketPulse (current stage)
-
 ### Prerequisites
 
 - Python 3 installed (`python --version` or `python3 --version`)
